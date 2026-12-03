@@ -46,6 +46,24 @@
   <noscript><p class="container">Activez JavaScript pour afficher le contenu du portfolio.</p></noscript>
 </main>
 
+  <dialog id="project-dialog" aria-labelledby="case-title">
+    <div class="case-top">
+      <img class="case-art" alt="">
+      <div><p class="case-context"></p><h2 id="case-title"></h2></div>
+      <button type="button" class="case-close" aria-label="Fermer le projet">×</button>
+    </div>
+    <div class="case-tabs" role="tablist" aria-label="Détails du projet">
+      <button type="button" role="tab" id="overview-tab" aria-controls="overview-panel">Vue d’ensemble</button>
+      <button type="button" role="tab" id="technical-tab" aria-controls="technical-panel">Détails techniques</button>
+    </div>
+    <div class="case-scroll">
+      <div class="case-tags project-tech"></div>
+      <div id="overview-panel" role="tabpanel" aria-labelledby="overview-tab" tabindex="0"></div>
+      <div id="technical-panel" role="tabpanel" aria-labelledby="technical-tab" tabindex="0" hidden></div>
+      <p class="case-evidence"></p><div class="case-links"></div>
+    </div>
+  </dialog>
+
   <button type="button" class="back-to-top" aria-label="Revenir en haut">↑</button>
 
     <nav class="mobile-quick-actions" aria-label="Accès rapides">
@@ -61,7 +79,9 @@
 
 <script src="src/data/portfolioData.js"></script>
 <script src="src/routes.js"></script>
+<script src="src/components.js"></script>
 <script src="src/standard.js"></script>
+<script src="src/project-dialog.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
