@@ -7,17 +7,20 @@
   const {escape, tags, link} = window.PortfolioView;
   const tabList = dialog.querySelector('[role=tablist]');
   const tabs = Array.from(tabList.querySelectorAll('[role=tab]'));
-  const panels = Array.from(dialog.querySelectorAll('[role=tabpanel]'));
+  const overviewTab = dialog.querySelector('#overview-tab');
+  const scrollArea = dialog.querySelector('.case-scroll');
   let returnTo = null;
 
   function selectTab(selected, focus = false) {
-    tabs.forEach((tab, index) => {
+    for (const tab of tabs) {
       const current = tab === selected;
       tab.setAttribute('aria-selected', String(current));
       tab.tabIndex = current ? 0 : -1;
-      panels[index].hidden = !current;
-    });
-    if (focus) selected.focus();
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      panel.hidden = !current;
+    }
+    scrollArea.scrollTop = 0;
+    if (focus) selected.focus({preventScroll: true});
   }
 
   const paragraph = (label, text) => `<div class="case-paragraph"><h3>${label}</h3><p>${escape(text)}</p></div>`;
@@ -30,27 +33,27 @@
   function openProject(project, trigger) {
     if (!project) return;
     returnTo = trigger || document.querySelector(`[data-open-project="${project.id}"]`);
-    const {overview, technical} = project;
+    const {overview, technical, image} = project;
     dialog.dataset.project = project.id;
-    dialog.querySelector('.case-art').src = window.PortfolioRoutes.asset(project.image.src);
+    const cover = dialog.querySelector('.case-art');
+    cover.src = window.PortfolioRoutes.asset(image.src);
+    cover.alt = image.alt;
     dialog.querySelector('.case-context').textContent = project.context;
     dialog.querySelector('#case-title').textContent = project.title;
     dialog.querySelector('.case-tags').innerHTML = tags(project.tags);
-    panels[0].innerHTML =
+    dialog.querySelector('#overview-panel').innerHTML =
       paragraph('Le besoin', overview.problem) +
       paragraph('Ce que j’ai construit', overview.built) +
       paragraph('À essayer', overview.tryIt);
-    panels[1].innerHTML =
+    dialog.querySelector('#technical-panel').innerHTML =
       paragraph('Fonctionnement', technical.operation) +
       paragraph('Choix d’implémentation', technical.decision) +
       paragraph('Difficulté', technical.challenge) +
       paragraph('Vérification', technical.verify) + sample(project.example);
     dialog.querySelector('.case-links').innerHTML = project.links.map(item => link(item)).join('');
     dialog.querySelector('.case-evidence').textContent = project.evidence || '';
-    selectTab(tabs[0]);
     if (!dialog.open) dialog.showModal();
-    dialog.querySelector('.case-scroll').scrollTop = 0;
-    tabs[0].focus({preventScroll:true});
+    selectTab(overviewTab, true);
   }
 
   const findProject = id => projects.find(project => project.id === id);
