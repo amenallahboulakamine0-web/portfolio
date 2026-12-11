@@ -52,6 +52,7 @@
     "subtitle": "Développement backend en environnement professionnel",
     "items": [
       {
+        "anchor": "stage-odoo",
         "title": "Stagiaire développeur Odoo · WeDoConsulting",
         "meta": "Juin – août 2026 · Télétravail · Grombalia, Tunisie",
         "summary": "Portage et réimplémentation d’un module de facturation électronique d’Odoo 18 vers Odoo 19, sans accès au code source précédent.",
@@ -186,21 +187,21 @@
         "label": "Programmation système en C",
         "proof": "Printf",
         "description": "Écrire des données formatées sur un descripteur de fichier.",
-        "href": "index.html#projet-printf",
+        "anchor": "projet-printf",
         "icon": "images/skills/c.svg"
       },
       {
         "label": "Programmation réseau",
         "proof": "Clavardage TCP",
         "description": "Faire communiquer plusieurs clients avec un serveur en C sous Linux.",
-        "href": "index.html#projet-chat",
+        "anchor": "projet-chat",
         "icon": "images/skills/socketdotio.svg"
       },
       {
         "label": "Modules Odoo en Python",
         "proof": "Stage chez WeDoConsulting",
         "description": "Exporter des factures au format XML TEIF dans Odoo 19.",
-        "href": "index.html#experience",
+        "anchor": "stage-odoo",
         "icon": "images/skills/odoo.svg"
       }
     ]
@@ -211,7 +212,7 @@
     "items": [
       {
         "id": "pokedex",
-        "title": "Pokédex · Équipe et arène",
+        "title": "Pokédex Arena",
         "context": "Projet web",
         "image": {
           "src": "images/pokedex-cover.webp",
@@ -222,7 +223,7 @@
           "IA de jeu",
           "PokéAPI"
         ],
-        "description": "Explorez 508 Pokémon, testez les forces et les faiblesses de votre équipe de six, puis affrontez l’IA à trois niveaux de difficulté.",
+        "description": "Composez une équipe parmi 508 Pokémon, testez sa couverture et affrontez trois niveaux d’IA en combat au tour par tour.",
         "links": [
           {
             "label": "Tester une équipe",
@@ -241,13 +242,13 @@
         ],
         "overview": {
           "problem": "Pour choisir six partenaires, un catalogue ne suffit pas. Le joueur doit savoir qui peut prendre un coup et avec quelle capacité riposter.",
-          "built": "J’ai relié le Pokédex, les familles d’évolution, l’équipe sauvegardée, le testeur de types et une arène jouable à trois difficultés.",
+          "built": "J’ai relié le catalogue et les familles d’évolution à une équipe sauvegardée. Dans l’arène, on choisit une attaque ou un changement et on voit chaque Pokémon réagir au résultat.",
           "tryIt": "Essayez Magnéti et Dracaufeu. Face à une attaque Sol, le premier subit un multiplicateur de 4 et le second est immunisé. Passez dans l’arène pour jouer un changement."
         },
         "technical": {
           "operation": "Le navigateur charge un catalogue local issu de PokéAPI. Les types, statistiques et capacités apprises de chaque espèce alimentent le testeur et les combats.",
           "decision": "Une seule table donne les multiplicateurs de type. Les trois IA choisissent parmi les mêmes actions et passent par le même moteur de dégâts.",
-          "challenge": "Résoudre les changements avant les attaques, appliquer les dégâts à la nouvelle cible puis remplacer un Pokémon K.O. sans lui offrir un tour supplémentaire.",
+          "challenge": "Un changement peut rendre la cible immunisée. Le moteur résout le tour dans l’ordre et enregistre chaque résultat. L’animation lit ce résultat pour afficher le bon Pokémon, les PV et le texte au moment de l’impact.",
           "verify": "Dans le dépôt, le test de régression compare le résultat du testeur et les PV réellement perdus après une attaque Sol. Il vérifie aussi la lecture d’une ancienne équipe."
         }
       },
@@ -265,12 +266,7 @@
           "TCP"
         ],
         "description": "Un serveur de discussion en C relie plusieurs terminaux Linux et permet les échanges privés par pseudonyme.",
-        "links": [
-          {
-            "label": "Consulter le CV du projet",
-            "href": "images/CV_Amenallah_Boulakamine.pdf"
-          }
-        ],
+        "links": [],
         "overview": {
           "problem": "Plusieurs personnes veulent discuter depuis leur terminal. Un message privé doit parvenir au bon interlocuteur, même quand d’autres clients sont connectés.",
           "built": "J’ai développé le serveur TCP et ses commandes. Un client choisit son pseudo avec /nick, consulte les utilisateurs avec /list et peut envoyer un message privé avec /wisp.",
@@ -298,12 +294,7 @@
           "SSH"
         ],
         "description": "Quatre machines virtuelles partagent un réseau privé avec attribution d’adresses, résolution de noms et journaux centralisés.",
-        "links": [
-          {
-            "label": "Consulter le CV du projet",
-            "href": "images/CV_Amenallah_Boulakamine.pdf"
-          }
-        ],
+        "links": [],
         "overview": {
           "problem": "Une petite équipe qui administre plusieurs machines a besoin d’adresses fiables, de noms faciles à retenir et d’un endroit où retrouver les événements.",
           "built": "J’ai configuré quatre VM Debian sur un réseau privé avec DHCP, DNS interne, accès SSH et journalisation centralisée.",
@@ -335,10 +326,6 @@
           {
             "label": "Ouvrir les cartes d’exemple",
             "href": "https://git.ecole-89.com/eriizu/sample_mazes"
-          },
-          {
-            "label": "Consulter le CV du projet",
-            "href": "images/CV_Amenallah_Boulakamine.pdf"
           }
         ],
         "overview": {
@@ -376,10 +363,6 @@
           {
             "label": "Lire le sujet de printf",
             "href": "https://subjects.microslop.fr/contenu/005/projet-1-printf/"
-          },
-          {
-            "label": "Consulter le CV du projet",
-            "href": "images/CV_Amenallah_Boulakamine.pdf"
           }
         ],
         "overview": {

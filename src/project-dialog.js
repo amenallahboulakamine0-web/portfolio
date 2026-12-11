@@ -32,7 +32,7 @@
 
   function openProject(project, trigger) {
     if (!project) return;
-    returnTo = trigger || document.querySelector(`[data-open-project="${project.id}"]`);
+    returnTo = trigger;
     const {overview, technical, image} = project;
     dialog.dataset.project = project.id;
     const cover = dialog.querySelector('.case-art');
@@ -57,20 +57,9 @@
   }
 
   const findProject = id => projects.find(project => project.id === id);
-  const fromHash = () => {
-    if (location.hash.startsWith('#projet-')) openProject(findProject(location.hash.slice(8)));
-  };
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-open-project]');
-    if (button) return openProject(findProject(button.dataset.openProject), button);
-    const proof = event.target.closest('a[href*="#projet-"]');
-    if (proof && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-      const project = findProject(proof.hash.slice(8));
-      if (project) {
-        event.preventDefault();
-        openProject(project, proof);
-      }
-    }
+    if (button) openProject(findProject(button.dataset.openProject), button);
   });
   tabList.addEventListener('click', event => {
     const tab = event.target.closest('[role=tab]');
@@ -85,10 +74,5 @@
   });
   dialog.querySelector('.case-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => {
-    if (location.hash.startsWith('#projet-')) history.replaceState(null, '', '#projects');
-    returnTo?.focus({preventScroll:true});
-  });
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
+  dialog.addEventListener('close', () => returnTo?.focus({preventScroll: true}));
 })();

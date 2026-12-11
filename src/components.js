@@ -15,9 +15,9 @@
     return `<a href="${escape(url.href)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${contents}</a>`;
   }
 
-  function capabilities() {
+  function capabilities(portfolioPage = '') {
     return `<div class="capabilities">${data.skills.featured.map(skill => `
-      <a class="capability" href="${asset(skill.href)}">
+      <a class="capability" href="${portfolioPage}#${escape(skill.anchor)}">
         <img src="${asset(skill.icon)}" alt="" width="32" height="32">
         <strong>${escape(skill.label)}</strong>
         <span>${escape(skill.description)}</span>
